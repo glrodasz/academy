@@ -22,7 +22,7 @@
     "braces": "^3.0.2",
     "chokidar": "^3.5.3",
     "dayjs": "^1.11.8",
-    "esbuild": "^0.28.1",
+    "esbuild": "^0.28.2",
     "fill-range": "^7.0.1",
     "glob-parent": "^5.1.2",
     "immutable": "^4.3.0",
