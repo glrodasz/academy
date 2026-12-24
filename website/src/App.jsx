@@ -272,12 +272,15 @@ function SecondaryButton({ children, onClick }) {
   );
 }
 
-async function subscribeToBrevo({ name, email }) {
+async function subscribeToBrevo({ name, email, website }) {
   const res = await fetch("/api/subscribe", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name, email }),
+    body: JSON.stringify({ name, email, website }),
   });
+  if (res.status === 429) {
+    throw new Error("Demasiados intentos. Espera unos 10 minutos y vuelve a intentarlo.");
+  }
   if (!res.ok) {
     const data = await res.json().catch(() => ({}));
     throw new Error(data.message || "Error al suscribirse");
@@ -292,9 +295,10 @@ function SignupModal({ onClose }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const website = new FormData(e.currentTarget).get("website");
     setStatus("loading");
     try {
-      await subscribeToBrevo({ name, email });
+      await subscribeToBrevo({ name, email, website });
       setStatus("success");
     } catch (err) {
       setErrorMsg(err.message);
@@ -470,6 +474,8 @@ function SignupModal({ onClose }) {
                   onChange={(e) => setEmail(e.target.value)}
                   className="signup-modal-input"
                 />
+                {/* Honeypot for bots: `hidden` keeps it away from screen readers and the tab order */}
+                <input hidden type="text" name="website" tabIndex={-1} autoComplete="off" />
                 {status === "error" && (
                   <p role="alert" style={{ fontSize: 13, color: tokens.neonPink, margin: 0 }}>{errorMsg}</p>
                 )}
