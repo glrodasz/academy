@@ -20,7 +20,7 @@
     "binary-extensions": "^2.2.0",
     "braces": "^3.0.2",
     "chokidar": "^3.5.3",
-    "esbuild": "^0.28.1",
+    "esbuild": "^0.28.2",
     "fill-range": "^7.0.1",
     "glob-parent": "^5.1.2",
     "immutable": "^4.3.0",
