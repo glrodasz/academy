@@ -1113,6 +1113,16 @@ export default function App() {
   const openSignup = () => setModalOpen(true);
   const closeSignup = () => setModalOpen(false);
 
+  // The browser looks for the URL anchor before React renders the sections, so scroll to it here
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (!target) return;
+    const scrollToTarget = () => target.scrollIntoView({ behavior: "instant" });
+    scrollToTarget();
+    // Web fonts change the height of the content above, so align again once they load
+    document.fonts.ready.then(scrollToTarget);
+  }, []);
+
   return (
     <div style={styles.global}>
       <Nav onSignup={openSignup} />
